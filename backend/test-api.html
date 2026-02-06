@@ -1,0 +1,43 @@
+### 测试基础连接
+GET http://localhost:5000/
+
+### 测试健康检查
+GET http://localhost:5000/health
+
+### 测试 API 基础
+GET http://localhost:5000/api/test
+
+### 注册商户
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testmerchant",
+  "email": "merchant@test.com",
+  "password": "123456",
+  "role": "merchant"
+}
+
+### 注册管理员
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testadmin",
+  "email": "admin@test.com",
+  "password": "123456",
+  "role": "admin"
+}
+
+### 登录
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testmerchant",
+  "password": "123456"
+}
+
+### 获取当前用户（需要token）
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer YOUR_TOKEN_HERE

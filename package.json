@@ -2,10 +2,12 @@
   "dependencies": {
     "@ant-design/icons": "^6.1.0",
     "antd": "^6.2.3",
+    "antd-mobile": "^5.42.3",
     "axios": "^1.13.4",
     "dotenv": "^17.2.3",
     "mysql2": "^3.16.2",
     "react": "^19.2.4",
+    "react-datepicker": "^9.1.0",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.13.0"
   },

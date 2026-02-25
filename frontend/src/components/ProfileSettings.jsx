@@ -21,7 +21,7 @@ const ProfileSettings = () => {
   const onFinish = async (values) => {
     setLoading(true);
     try {
-      const res = await axios.put('http://localhost:3001/api/auth/profile', values);
+      const res = await axios.put('	http://175.178.92.216:3001/api/auth/profile', values);
       if (res.data.success) {
         message.success('个人信息更新成功！');
         localStorage.setItem('user', JSON.stringify(res.data.data));

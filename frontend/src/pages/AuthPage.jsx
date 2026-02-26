@@ -11,7 +11,7 @@ const AuthPage = () => {
 
   const onFinish = async (v) => {
     try {
-      const url = isLogin ? 'http://175.178.92.216:3001/api/login' : 'http://175.178.92.216:3001/api/register';
+      const url = isLogin ? 'http://localhost:3001/api/login' : 'http://localhost:3001/api/register';
       const res = await axios.post(url, v);
       if (res.data.success) {
         message.success(isLogin ? '登录成功' : '注册成功');

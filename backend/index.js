@@ -18,7 +18,7 @@ app.use(bodyParser.json({ limit: '100mb' }));
 // 数据库连接配置
 const db = mysql.createConnection({
     host: 'localhost',
-    user: 'kml',      
+    user: 'root',      
     password: '123456', 
     database: 'hotel_db',
     
@@ -302,4 +302,51 @@ app.get('/api/mobile/ads', (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`后端服务已启动: http://localhost:${PORT}`);
+});
+
+// 2. 注册接口（新增）
+app.post('/api/register', (req, res) => {
+    const { username, password, role } = req.body;
+    // 1. 校验必填参数
+    if (!username || !password || !role) {
+        return res.status(400).json({ 
+            success: false, 
+            message: '用户名、密码、身份均为必填项' 
+        });
+    }
+    // 2. 先检查用户名是否已存在
+    const checkSql = 'SELECT * FROM users WHERE username = ?';
+    db.query(checkSql, [username], (err, results) => {
+        if (err) {
+            console.error('查询用户名失败:', err);
+            return res.status(500).json({ 
+                success: false, 
+                message: '服务器错误' 
+            });
+        }
+        // 用户名已存在
+        if (results.length > 0) {
+            return res.status(409).json({ 
+                success: false, 
+                message: '用户名已存在，请更换' 
+            });
+        }
+        // 3. 插入新用户（用户名不存在）
+        const insertSql = 'INSERT INTO users (username, password, role) VALUES (?, ?, ?)';
+        db.query(insertSql, [username, password, role], (err, result) => {
+            if (err) {
+                console.error('注册失败:', err);
+                return res.status(500).json({ 
+                    success: false, 
+                    message: '注册失败，请重试' 
+                });
+            }
+            // 注册成功
+            res.json({ 
+                success: true, 
+                message: '注册成功',
+                user: { id: result.insertId, username, role } 
+            });
+        });
+    });
 });

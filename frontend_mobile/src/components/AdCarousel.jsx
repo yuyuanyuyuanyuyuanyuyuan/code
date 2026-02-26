@@ -10,7 +10,7 @@ const AdCarousel = () => {
   useEffect(() => {
     const fetchAds = async () => {
       try {
-        const res = await axios.get('http://175.178.92.216:3001/api/mobile/ads');
+        const res = await axios.get('http://localhost:3001/api/mobile/ads');
         if (res.data.success) {
           setItems(res.data.data);
         }

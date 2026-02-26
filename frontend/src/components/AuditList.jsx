@@ -16,7 +16,7 @@ const AuditList = () => {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await axios.get('	http://175.178.92.216:3001/api/hotels/all');
+      const res = await axios.get('	http://localhost:3001/api/hotels/all');
       const list = Array.isArray(res.data) ? res.data : (res.data.data || []);
       setData(list);
     } catch (err) {

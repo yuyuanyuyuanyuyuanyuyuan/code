@@ -25,6 +25,7 @@ const Home = () => {
 
   const quickTags = ['含早餐', '免费取消', '停车场', '健身房', '洗衣房', '宠物友好', '亲子优选'];
   const [locatingStatus, setLocatingStatus] = useState('idle'); 
+  const [dateSelectionMode, setDateSelectionMode] = useState('checkIn');
 
   useEffect(() => {
     isMounted.current = true;
@@ -97,6 +98,30 @@ const Home = () => {
     shadow: 'rgba(230, 126, 34, 0.15)',     // 橙色阴影
     accent: '#f39c12'                        // 金色
   };
+ // 添加这个函数
+const handleDateRangeChange = (val) => {
+  if (!val) return;
+  
+  if (val.length === 2) {
+    const [first, second] = val;
+    
+    // 直接取最小值为入住，最大值为离店
+    const checkIn = dayjs(first).isBefore(second) ? first : second;
+    const checkOut = dayjs(first).isBefore(second) ? second : first;
+    
+    setDateRange([checkIn, checkOut]);
+    
+    if (!dayjs(first).isSame(second, 'day')) {
+      setTimeout(() => setDateVisible(false), 500);
+    }
+  
+    
+    // 自动关闭
+    //setTimeout(() => setDateVisible(false), 500);
+  }
+};
+
+
 
   return (
     <div style={{ 
@@ -227,7 +252,7 @@ const Home = () => {
 
         {/* 日期选择 - 更突出的设计 */}
         <div 
-          onClick={() => setDateVisible(true)} 
+          onClick={() => setDateVisible(true)}
           style={{ 
             padding: '18px 0', 
             borderBottom: `1px solid ${colors.border}`,
@@ -254,7 +279,7 @@ const Home = () => {
             boxShadow: `0 4px 12px ${colors.shadow}`
           }}>
             <span style={{ color: '#fff', fontSize: 14, fontWeight: '600' }}>
-              {dateRange[0] && dateRange[1] ? `${dayjs(dateRange[1]).diff(dayjs(dateRange[0]), 'day')}晚` : '1晚'}
+              {dateRange[0] && dateRange[1] ? `${Math.abs(dayjs(dateRange[1]).diff(dayjs(dateRange[0]), 'day'))}晚` : '1晚'}
             </span>
           </div>
           
@@ -575,13 +600,9 @@ const Home = () => {
             <CalendarPickerView 
               selectionMode='range' 
               value={dateRange} 
-              min={new Date()} 
-              onChange={val => {
-                setDateRange(val);
-                if (val?.length === 2 && !dayjs(val[0]).isSame(val[1], 'day')) {
-                  setTimeout(() => setDateVisible(false), 500);
-                }
-              }}
+              min={new Date()}
+              onChange={handleDateRangeChange} 
+             
               style={{
                 '--cell-border-radius': '12px',
                 '--cell-selected-bg': colors.primary,

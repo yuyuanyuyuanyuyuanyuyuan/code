@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE = 'http://175.178.92.216:3001/api/mobile';
+const API_BASE = 'http://localhost:3001/api/mobile';
 
 export const getHotels = async (city, keyword, price, star, tags, start, end, page = 1, pageSize = 10) => {
   try {
